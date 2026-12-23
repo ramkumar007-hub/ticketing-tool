@@ -20,7 +20,7 @@ export default function TicketForm({ onAdd }) {
     }
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form id="new" onSubmit={handleSubmit}>
             <input name="title" placeholder="Title" value={form.title} onChange={handleChange} required />
             <textarea name="description" placeholder="Description" value={form.description} onChange={handleChange} required />
             <select name="category" value={form.category} onChange={handleChange}>
