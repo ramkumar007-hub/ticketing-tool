@@ -1,3 +1,24 @@
 * { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, sans-serif; }
-main { max-width: 900px; margin: 0 auto; padding: 16px; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f4f5f7; }
+main { max-width: 800px; margin: 0 auto; padding: 16px; }
+
+form, section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: white;
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+input, textarea, select, button { font: inherit; padding: 8px; }
+label { display: flex; flex-direction: column; gap: 4px; }
+
+ul { list-style: none; padding: 0; }
+li { background: white; padding: 12px; margin-bottom: 8px; border-radius: 8px; }
+
+@media (min-width: 600px) {
+    section { flex-direction: row; flex-wrap: wrap; align-items: flex-end; }
+    section h2, section p { width: 100%; margin: 0; }
+}
