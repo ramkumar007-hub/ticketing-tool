@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const emptyForm = { title: "", description: "", category: "Technical", priority: "LOW" };
+const emptyForm = { title: "", description: "", category: "TECHNICAL", priority: "LOW" };
 
 export default function TicketForm({ onAdd }) {
     const [form, setForm] = useState(emptyForm);
@@ -9,11 +9,11 @@ export default function TicketForm({ onAdd }) {
         setForm({ ...form, [e.target.name]: e.target.value });
     }
 
-    function handleSubmit(e) {
+    async function handleSubmit(e) {
         e.preventDefault();
         if (!form.title.trim() || !form.description.trim()) return;
-        onAdd(form);
-        setForm(emptyForm);
+        const saved = await onAdd(form);
+        if (saved) setForm(emptyForm);
     }
 
     return (
@@ -21,9 +21,9 @@ export default function TicketForm({ onAdd }) {
             <input name="title" placeholder="Title" value={form.title} onChange={handleChange} required />
             <textarea name="description" placeholder="Description" value={form.description} onChange={handleChange} required />
             <select name="category" value={form.category} onChange={handleChange}>
-                <option>Technical</option>
-                <option>Billing</option>
-                <option>General</option>
+               <option value="TECHNICAL">Technical</option>
+               <option value="BILLING">Billing</option>
+               <option value="GENERAL">General</option>
             </select>
             <select name="priority" value={form.priority} onChange={handleChange}>
                 <option>LOW</option>
