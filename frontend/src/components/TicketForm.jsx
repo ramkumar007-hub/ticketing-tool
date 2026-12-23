@@ -1,13 +1,16 @@
 import { useState } from "react";
 
-const emptyForm = { title: "", description: "", category: "TECHNICAL", priority: "LOW" };
+const emptyForm = { title: "", description: "", category: "GENERAL", priority: "LOW" };
 
 export default function TicketForm({ onAdd }) {
     const [form, setForm] = useState(emptyForm);
 
     function handleChange(e) {
-        setForm({ ...form, [e.target.name]: e.target.value });
-    }
+    const { name, value } = e.target;
+    const isText = name === "title" || name === "description";
+    const newValue = isText ? value.charAt(0).toUpperCase() + value.slice(1) : value;
+    setForm({ ...form, [name]: newValue });
+}
 
     async function handleSubmit(e) {
         e.preventDefault();
