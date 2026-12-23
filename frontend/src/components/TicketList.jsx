@@ -1,9 +1,9 @@
-export default function TicketList({tickets}) {
+export default function TicketList({tickets,onSelect}) {
     return (
         <ul>
             {tickets.map((ticket) => (
                 <li key={ticket.id}>
-                    {ticket.title} | {ticket.category} | {ticket.priority} | {ticket.status}
+                    <button onClick={() => onSelect(ticket.id)}>{ticket.title}</button> | {ticket.category} | {ticket.priority} | {ticket.status}
                 </li>
             ))}
         </ul>
